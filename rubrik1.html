@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rubrik Berita - HadapiPedia</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/dist/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-blue: #093577;
+            --light-bg: #f4f7f6;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--light-bg);
+            padding-top: 100px;
+        }
+
+       /* CSS untuk menyamakan dengan dashboard1.html */
+.navbar {
+    background: white !important;
+    transition: 0.3s;
+}
+
+body.dark-mode .navbar {
+    background-color: #1f1f1f !important;
+    border-bottom: 1px solid #333;
+}
+
+body.dark-mode a:not(.btn) {
+    color: #00a8ff !important; /* Beri warna biru terang agar tetap terbaca */
+}
+
+
+/* WARNA SAAT MODE GELAP AKTIF */
+body.dark-mode .nav-link-custom {
+    color: #ffffff !important; /* Memaksa tulisan jadi putih */
+}
+
+/* Warna saat di-hover (Mode Gelap) */
+body.dark-mode .nav-link-custom:hover {
+    color: #ffcc00 !important; /* Warna kuning emas saat disentuh di mode gelap */
+}
+
+/* Warna untuk kategori yang sedang aktif (Mode Gelap) */
+body.dark-mode .nav-link-custom.active {
+    color: #ffcc00 !important;
+    border-bottom: 2px solid #ffcc00;
+}
+
+/* Animasi Logo HadapiPedia */
+.logo-animated strong {
+    background: linear-gradient(to right, #b50303, #850c0c, #550303, #b50303);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shine 3s linear infinite;
+}
+
+@keyframes shine {
+    to { background-position: 200% center; }
+}
+
+/* Styling Tombol Dark Mode agar seragam */
+.btn-dark-toggle {
+    background: #f0f2f5;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    color: var(--primary-blue);
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+body.dark-mode .btn-dark-toggle {
+    background: #333;
+    color: #ffca28;
+}
+
+/* Memastikan teks judul rubrik berwarna putih saat dark mode */
+body.dark-mode h2, 
+body.dark-mode #display-category {
+    color: #ffffff !important;
+}
+
+        .news-card {
+            border-radius: 20px;
+            border: none;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(9, 53, 119, 0.15);
+        }
+
+        .news-img-wrapper {
+            height: 200px;
+            overflow: hidden;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .news-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .breadcrumb-item a {
+            color: var(--primary-blue);
+            text-decoration: none;
+        }
+
+        /* Toggle Dark Mode */
+        /* Style tambahan untuk Mode Gelap */
+body.dark-mode {
+    background-color: #121212;
+    color: white;
+}
+
+body.dark-mode .navbar {
+    background-color: #1f1f1f !important;
+}
+
+body.dark-mode .navbar .fw-bold, 
+body.dark-mode .navbar .btn-outline-primary {
+    color: white !important;
+    border-color: white;
+}
+
+body.dark-mode .news-card {
+    background-color: #1f1f1f;
+    color: white;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+body.dark-mode .text-muted {
+    color: #bbb !important;
+}
+
+body.dark-mode .breadcrumb-item a,
+body.dark-mode .breadcrumb-item.active {
+    color: #00a8ff !important;
+}
+
+/* Tombol Floating Dark Mode */
+/* Style Tombol di dalam Navbar */
+.nav-dark-toggle {
+    background: #f0f2f5;
+    border: none;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    color: var(--primary-blue);
+    cursor: pointer;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+body.dark-mode .nav-dark-toggle {
+    background: #333;
+    color: #ffca28; /* Warna kuning matahari */
+}
+
+.nav-dark-toggle:hover {
+    transform: scale(1.1);
+}
+
+body.dark-mode .navbar {
+    background-color: #1f1f1f !important;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.5); /* Bayangan lebih gelap */
+}
+
+/* Style untuk Running Text / Breaking News */
+.fixed-bottom-ticker {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 40px;
+    background: #111;
+    display: flex;
+    align-items: center;
+    z-index: 9999;
+    overflow: hidden;
+    font-family: 'Roboto Condensed', sans-serif;
+}
+
+.ticker-label {
+    background: #c0392b;
+    color: white;
+    padding: 0 20px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    font-weight: bold;
+    font-style: italic;
+    z-index: 10;
+    white-space: nowrap;
+    box-shadow: 5px 0 15px rgba(0,0,0,0.5);
+}
+
+.ticker-wrapper {
+    flex: 1;
+    overflow: hidden;
+}
+
+.ticker-content {
+    display: inline-block;
+    white-space: nowrap;
+    color: #fff;
+    font-size: 0.9rem;
+    padding-left: 100%; /* Mulai dari luar layar kanan */
+    animation: ticker-animation 30s linear infinite;
+}
+
+@keyframes ticker-animation {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+}
+
+.ticker-content:hover {
+    animation-play-state: paused; /* Berhenti saat disentuh */
+}
+
+/* Mengatur agar teks deskripsi hilang di HP sangat kecil supaya tidak sesak */
+@media (max-width: 576px) {
+    .card-body {
+        padding: 10px !important;
+    }
+    h5 {
+        font-size: 0.9rem !important;
+        -webkit-line-clamp: 2;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    .card-text {
+        display: none; /* Sembunyikan deskripsi di mobile agar rapi */
+    }
+}
+
+/* Hover effect tetap dipertahankan */
+.news-card {
+    transition: all 0.3s ease;
+}
+.news-card:hover {
+    background-color: rgba(9, 53, 119, 0.02);
+    transform: translateX(10px); /* Efek bergeser sedikit ke kanan saat hover */
+}
+
+/* Kunci Scroll Body */
+.no-scroll {
+    overflow: hidden !important;
+    height: 100vh !important;
+    position: fixed !important;
+    width: 100% !important;
+}
+
+/* Background Overlay Solid */
+.search-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #ffffff; /* Putih Solid agar tidak transparan */
+    z-index: 99999; /* Sangat tinggi agar di atas navbar */
+    overflow-y: auto;
+}
+
+.search-container-box {
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 20px;
+}
+
+.trending-item {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.trending-item:hover {
+    background: #f8f9fa;
+}
+
+.trending-number {
+    color: #dc3545;
+    font-weight: bold;
+    margin-right: 15px;
+    width: 25px;
+}
+
+/* Container menu */
+.scroll-track-container {
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    scrollbar-width: none; /* Sembunyikan scrollbar Firefox */
+    -ms-overflow-style: none; /* Sembunyikan scrollbar IE/Edge */
+    cursor: grab;
+    padding: 10px 0;
+}
+
+/* Sembunyikan scrollbar Chrome/Safari */
+.scroll-track-container::-webkit-scrollbar {
+    display: none;
+}
+
+.scroll-track {
+    display: inline-flex;
+    gap: 10px;
+    transition: transform 0.3s ease-out; /* Transisi halus saat kursor masuk */
+}
+
+/* Efek sentakan saat kursor diarahkan (Hover) */
+.scroll-track-container:hover .scroll-track {
+    animation: nudge 0.6s ease-in-out;
+}
+
+@keyframes nudge {
+    0% { transform: translateX(0); }
+    30% { transform: translateX(-20px); } /* Sentakan ke kiri */
+    60% { transform: translateX(10px); }  /* Pantulan kecil ke kanan */
+    100% { transform: translateX(0); }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+}
+
+/* Styling Link Kategori */
+.nav-link-custom {
+    text-decoration: none;
+    color: #333;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 5px 0;
+    transition: 0.3s;
+    display: inline-block;
+}
+
+.nav-link-custom:hover, .nav-link-custom.active {
+    color: #dc3545; /* Warna merah seperti Detik */
+    border-bottom: 2px solid #dc3545;
+}
+
+/* Penyesuaian Body agar tidak tertutup Navbar Fixed */
+body {
+    padding-top: 110px; /* Sesuaikan dengan tinggi total navbar */
+}
+
+/* Dark Mode Support */
+.dark-mode .navbar {
+    background-color: #1a1a1a !important;
+    border-bottom: 1px solid #333;
+}
+.dark-mode .nav-link-custom {
+    color: #eee;
+}
+.dark-mode .border-top {
+    border-top: 1px solid #333 !important;
+}
+
+.search-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 9999;
+}
+.search-overlay-content {
+    background: white;
+    width: 100%;
+    max-height: 80vh;
+    border-radius: 0 0 20px 20px;
+    overflow-y: auto;
+}
+.trending-item-popup {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    text-decoration: none;
+    color: #333;
+    border-bottom: 1px solid #eee;
+}
+.trending-number {
+    font-weight: bold;
+    color: #dc3545;
+    margin-right: 10px;
+}
+.animated { animation-duration: 0.3s; }
+.fadeInDown {
+    animation-name: fadeInDown;
+}
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translate3d(0, -100%, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.fathan {
+    color: #00a8ff;
+}
+
+.fathan a:hover {
+    color: #850c0c;
+}
+
+/* Penanda kategori aktif */
+.nav-link-custom.active {
+    color: #dc3545 !important;
+    border-bottom: 2px solid #dc3545;
+}
+
+/* Efek hover untuk link rubrik di footer */
+.footer-link {
+    transition: all 0.2s ease-in-out;
+    display: inline-block;
+}
+.footer-link:hover {
+    color: #ffcc00 !important;
+    transform: translateX(5px);
+}
+
+/* Efek zoom saat foto lokasi disorot */
+.style-office-img:hover {
+    transform: scale(1.05);
+}
+
+/* Penyesuaian warna teks diredam untuk dark-mode jika diperlukan */
+body.dark-mode footer {
+    background-color: #111111 !important;
+    border-top: 3px solid #ffcc00 !important;
+}
+
+/* Efek hover untuk link rubrik di footer */
+.footer-link {
+    transition: all 0.2s ease-in-out;
+    display: inline-block;
+}
+.footer-link:hover {
+    color: #ffcc00 !important;
+    transform: translateX(5px);
+}
+
+/* Efek zoom saat foto lokasi disorot */
+.style-office-img:hover {
+    transform: scale(1.05);
+}
+
+/* Penyesuaian warna teks diredam untuk dark-mode jika diperlukan */
+body.dark-mode footer {
+    background-color: #111111 !important;
+    border-top: 3px solid #ffcc00 !important;
+}
+
+
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top shadow-sm p-0">
+    <div class="container d-flex flex-column">
+        
+        <!-- BARIS 1: Logo & Search/Mode -->
+        <div class="d-flex align-items-center justify-content-between w-100 py-2">
+            <!-- Logo -->
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQlDuPAN78AL3hp47XodN6gUeyRHCFEHbC3iQ&s" 
+                     alt="Logo" style="border-radius: 50%; width: 45px; height: 45px;" class="me-2">
+                <h1 class="logo-animated" style="font-size: 22px; margin-bottom: 0;">
+                    <strong>Hadap<span style="color: rgb(255, 204, 0);">i </span>Ped<span style="color: rgb(255, 204, 0);">i</span>a</strong>
+                </h1>
+            </a>
+
+            <!-- Search & Mode -->
+            <div class="d-flex align-items-center">
+                <!-- Search Laptop -->
+                <div class="input-group d-none d-md-flex me-3" style="width: 500px;">
+                    <input type="text" id="search-desktop" class="form-control rounded-start-pill border-secondary" placeholder="Cari berita...">
+                    <!-- Bagian Search Desktop di HTML Anda -->
+<button class="btn btn-danger rounded-end-pill" onclick="cariBerita()">
+    <i class="fas fa-search"></i>
+</button>
+                </div>
+
+               <!-- Ikon Search Mobile di Navbar -->
+<button class="btn btn-link rounded-end-pill d-md-none me-2" onclick="openSearchOverlay()">
+    <i class="fas fa-search fs-5"></i>
+</button>
+
+                <!-- Tombol Mode -->
+                <button class="btn btn-outline-secondary rounded-pill btn-sm" onclick="toggleDarkMode()">
+                    <i class="fas fa-moon"></i> <span class="d-sm-inline">Mode</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- BARIS 2: Menu Kategori (Horizontal Scrollable) -->
+        <div class="w-100 border-top">
+            <div class="d-flex overflow-auto no-scrollbar py-2 category-bar" style="gap: 20px; white-space: nowrap;">
+                <a href="javascript:void(0)" onclick="pindahKeRubrik('Politik')" class="nav-link-custom">Politik</a>
+                <a href="javascript:void(0)" onclick="pindahKeRubrik('Ekonomi')" class="nav-link-custom">Ekonomi</a>
+                <a href="javascript:void(0)" onclick="pindahKeRubrik('Sosial')" class="nav-link-custom">Sosial</a>
+                <a href="javascript:void(0)" onclick="pindahKeRubrik('Budaya')" class="nav-link-custom">Budaya</a>
+                <a href="javascript:void(0)" onclick="pindahKeRubrik('Hankam')" class="nav-link-custom">Hankam</a>
+                <a href="javascript:void(0)" onclick="pindahKeRubrik('Internasional')" class="nav-link-custom">Internasional</a>
+                <a href="javascript:void(0)" onclick="pindahKeRubrik('Saintek')" class="nav-link-custom">Saintek</a>
+                <a href="javascript:void(0)" onclick="pindahKeRubrik('Olahraga')" class="nav-link-custom">Olahraga</a>
+                <a href="javascript:void(0)" onclick="pindahKeRubrik('Kesehatan')" class="nav-link-custom">Kesehatan</a>
+                <a href="javascript:void(0)" onclick="pindahKeRubrik('AI & Teknologi')" class="nav-link-custom">AI & Tek</a>
+                <a href="javascript:void(0)" onclick="pindahKeRubrik('Mental Health')" class="nav-link-custom">Mental Health</a>
+                <a href="javascript:void(0)" onclick="pindahKeRubrik('Edukasi')" class="nav-link-custom">Edukasi</a>
+            </div>
+        </div>
+
+    
+<!-- SEARCH OVERLAY (Hanya Aktif di Mobile) -->
+<!-- SEARCH OVERLAY (Tampilan Popup Detik) -->
+<!-- SEARCH OVERLAY (Hanya Aktif di Mobile) -->
+<div id="search-overlay" class="search-overlay" onclick="closeSearchOverlayOutside(event)" style="display: none;">
+    <div class="search-overlay-content animated fadeInDown">
+        <!-- Input Section -->
+        <div class="d-flex align-items-center p-3 border-bottom">
+            <!-- ID DIGANTI MENJADI main-search-input -->
+            <input type="text" id="search-mobile" class="form-control border-0 fs-5" placeholder="Cari berita..." autofocus>
+            <button class="btn btn-danger rounded-pill ms-2 px-3" onclick="executeSearch()">Cari</button>
+            <button class="btn btn-link text-muted ms-1" onclick="closeSearchOverlay()">Cancel</button>
+        </div>
+
+        <!-- Trending Section -->
+        <div class="trending-search-list">
+            <div class="px-3 mb-3">
+                <h6 class="fw-bold text-dark"><i class="fas fa-fire text-warning me-2"></i>Trending</h6>
+            </div>
+            
+            <a href="javascript:void(0)" class="trending-item-popup" onclick="quickSearch('Politik Indonesia')">
+                <span><span class="trending-number text-danger">#1</span> Politik Indonesia</span>
+                <i class="fas fa-chart-line text-danger"></i>
+            </a>
+            <a href="javascript:void(0)" class="trending-item-popup" onclick="quickSearch('Kesehatan Mental')">
+                <span><span class="trending-number">#2</span> Kesehatan Mental</span>
+                <i class="fas fa-chart-line text-danger"></i>
+            </a>
+            <a href="javascript:void(0)" class="trending-item-popup" onclick="quickSearch('Teknologi AI')">
+                <span><span class="trending-number">#3</span> Teknologi AI</span>
+                <i class="fas fa-chart-line text-danger"></i>
+            </a>
+        </div>
+    </div>
+</div>
+</div>  </div>
+</nav>
+
+
+    <div class="container mt-3">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item fathan"><a href="dasboard2.html" class="fathan">Home</a></li>
+                <li class="breadcrumb-item active" id="breadcrumb-category">Rubrik</li>
+            </ol>
+        </nav>
+        
+        <!-- Bagian Judul yang akan berubah -->
+<h2 class="fw-bold mb-4">
+    <span id="prefix-text">Rubrik:</span> 
+    <span id="display-category" class="text-primary">Memuat...</span>
+</h2>
+        <div class="row" id="rubrik-container">
+            <div class="text-center p-5">
+                <div class="spinner-border text-primary" role="status"></div>
+                <p class="mt-2">Mencari berita terbaru...</p>
+            </div>
+        </div>
+    </div>
+<footer class="bg-dark text-white pt-5 pb-4 mt-5 border-top border-warning border-3">
+    <div class="container">
+        <div class="row g-4">
+            
+            <div class="col-lg-5 col-md-6">
+                <h5 class="fw-bold mb-3 text-warning">Kantor Redaksi</h5>
+                <p class="small text-light mb-3">
+                    <i class="fas fa-map-marker-alt text-danger me-2"></i>
+                    Jl. DI Panjatan No. 123, Karangmangu, Kec. Purwokerto Selatan, Kabupaten Banyumas, Jawa Tengah 53141
+                </p>
+                <div class="ratio ratio-16x9 rounded overflow-hidden shadow-sm border border-secondary" style="max-height: 180px;">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3021.2333674079778!2d106.70574697355433!3d-6.219196360909841!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f91aa1099eeb%3A0xb2f63beee1d5c5b9!2sKantor%20Sekretariat%20Himpunan%20Pemuda%20Digi%20Preneur%20Indonesia%20(HADAPI)!5e1!3m2!1sid!2sid!4v1778903742176!5m2!1sid!2sid" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 text-center text-md-start">
+                <h5 class="fw-bold mb-3 text-warning">Foto Lokasi</h5>
+                <div class="position-relative overflow-hidden rounded shadow-sm border border-secondary" style="height: 180px;">
+                    <img src="kantor.png" 
+                         alt="Gedung Kantor HadapiPedia" 
+                         class="w-100 h-100 style-office-img" 
+                         style="object-fit: cover; transition: transform 0.3s;">
+                    <div class="position-absolute bottom-0 start-0 bg-dark bg-opacity-70 text-white w-100 p-2 small text-center">
+                        Kantor Utama Hadapi
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-12">
+                <h5 class="fw-bold mb-3 text-warning">Navigasi Rubrik</h5>
+                <div class="row row-cols-2 row-cols-lg-1 g-2">
+                    <div class="col"><a href="javascript:void(0)" onclick="pindahKeRubrik('Politik')" class="text-decoration-none text-white-50 footer-link"><i class="fas fa-chevron-right small me-2 text-warning"></i>Politik</a></div>
+                    <div class="col"><a href="javascript:void(0)" onclick="pindahKeRubrik('Ekonomi')" class="text-decoration-none text-white-50 footer-link"><i class="fas fa-chevron-right small me-2 text-warning"></i>Ekonomi</a></div>
+                    <div class="col"><a href="javascript:void(0)" onclick="pindahKeRubrik('Saintek')" class="text-decoration-none text-white-50 footer-link"><i class="fas fa-chevron-right small me-2 text-warning"></i>Saintek</a></div>
+                    <div class="col"><a href="javascript:void(0)" onclick="pindahKeRubrik('AI & Teknologi')" class="text-decoration-none text-white-50 footer-link"><i class="fas fa-chevron-right small me-2 text-warning"></i>AI & Tek</a></div>
+                    <div class="col"><a href="javascript:void(0)" onclick="pindahKeRubrik('Mental Health')" class="text-decoration-none text-white-50 footer-link"><i class="fas fa-chevron-right small me-2 text-warning"></i>Mental Health</a></div>
+                    <div class="col"><a href="javascript:void(0)" onclick="pindahKeRubrik('Edukasi')" class="text-decoration-none text-white-50 footer-link"><i class="fas fa-chevron-right small me-2 text-warning"></i>Edukasi</a></div>
+                </div>
+            </div>
+
+        </div>
+
+        <hr class="hr border-secondary my-4">
+
+        <div class="row align-items-center">
+            <div class="col-md-6 text-center text-md-start small text-light">
+                © 2026 <span class="fw-bold text-white">HadapiPedia</span>. All rights reserved.
+            </div>
+        </div>
+    </div>
+</footer>
+
+    <script>
+        
+const placeholders = [
+    "Cari berita politik...",
+    "Cari update ekonomi terbaru...",
+    "Cari info kesehatan...",
+    "Cari tren AI & Teknologi..."
+];
+
+let placeholderIndex = 0;
+let charIndex = 0;
+let isDeleting = false;
+let typeSpeed = 100;
+
+function typePlaceholder() {
+    // Ambil semua elemen input yang ID-nya mengandung kata 'search'
+    const allInputs = document.querySelectorAll('input[id*="search"]');
+    
+    const currentPlaceholder = placeholders[placeholderIndex];
+    const displayText = isDeleting 
+        ? currentPlaceholder.substring(0, charIndex - 1) 
+        : currentPlaceholder.substring(0, charIndex + 1);
+
+    // Update semua input secara bersamaan
+    allInputs.forEach(input => {
+        input.setAttribute("placeholder", displayText);
+    });
+
+    if (isDeleting) {
+        charIndex--;
+        typeSpeed = 50;
+    } else {
+        charIndex++;
+        typeSpeed = 100;
+    }
+
+    if (!isDeleting && charIndex === currentPlaceholder.length) {
+        isDeleting = true;
+        typeSpeed = 2000;
+    } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        placeholderIndex = (placeholderIndex + 1) % placeholders.length;
+        typeSpeed = 500;
+    }
+
+    setTimeout(typePlaceholder, typeSpeed);
+}
+
+// Jalankan saat halaman siap
+document.addEventListener("DOMContentLoaded", typePlaceholder);
+function scrollMenu(elementId, distance) {
+    const menu = document.getElementById(elementId);
+    menu.scrollBy({
+        left: distance,
+        behavior: 'smooth'
+    });
+}
+
+
+       const urlParams = new URLSearchParams(window.location.search);
+const kategoriTujuan = urlParams.get('category');
+
+if (kategoriTujuan) {
+    document.getElementById('display-category').innerText = kategoriTujuan;
+    document.getElementById('breadcrumb-category').innerText = kategoriTujuan;
+    document.title = `Rubrik ${kategoriTujuan} - HadapiPedia`;
+}
+
+function quickSearch(keyword) {
+    const mobileInput = document.getElementById("search-mobile");
+    mobileInput.value = keyword;
+    executeSearch('mobile');
+}
+
+// --- LOGIKA DARK MODE ---
+function toggleDarkMode() {
+    const body = document.body;
+    const icon = document.getElementById('dark-icon');
+    
+    body.classList.toggle('dark-mode');
+    
+    if (body.classList.contains('dark-mode')) {
+        localStorage.setItem('theme', 'dark');
+        if(icon) icon.classList.replace('fa-moon', 'fa-sun');
+    } else {
+        localStorage.setItem('theme', 'light');
+        if(icon) icon.classList.replace('fa-sun', 'fa-moon');
+    }
+}
+function pindahKeRubrik(namaKategori, element) {
+    // Tambahkan pengecekan jika element ada (biar tidak error kalau lupa taruh 'this')
+    if (element) {
+        element.scrollIntoView({
+            behavior: 'smooth',
+            block: 'nearest',
+            inline: 'center'
+        });
+
+        document.querySelectorAll('.scroll-track button').forEach(btn => {
+            btn.classList.remove('btn-danger', 'text-white');
+        });
+        element.classList.add('btn-danger', 'text-white');
+    }
+
+    setTimeout(() => {
+        window.location.href = `rubrik1.html?category=${encodeURIComponent(namaKategori)}`;
+    }, 400);
+}
+
+// Pastikan ikon juga berubah saat halaman pertama kali dimuat
+window.addEventListener('DOMContentLoaded', () => {
+    const savedTheme = localStorage.getItem('theme');
+    const icon = document.getElementById('dark-icon');
+    if (savedTheme === 'dark') {
+        document.body.classList.add('dark-mode');
+        if(icon) icon.classList.replace('fa-moon', 'fa-sun');
+    }
+    fetchRubrikData(); 
+});
+
+
+
+function searchDesktop() {
+    const keyword = document.getElementById('search-input').value;
+    const mainInput = document.getElementById('main-search-input');
+    
+    if (mainInput) {
+        mainInput.value = keyword; // Masukkan ke input utama
+        executeSearch(); // Jalankan pencarian terpusat
+    }
+}
+// --- FUNGSI WAKTU ---
+function timeAgo(dateString) {
+    if (!dateString) return "Baru saja";
+
+    // Mengganti spasi dengan 'T' agar formatnya menjadi ISO standar yang disukai browser
+    // Contoh: "2026-04-29 16:31:00" menjadi "2026-04-29T16:31:00"
+    const formattedDate = dateString.replace(' ', 'T');
+    const past = new Date(formattedDate);
+    const now = new Date();
+    
+    // Hitung selisih dalam detik
+    const seconds = Math.floor((now - past) / 1000);
+
+    // Jika selisih negatif (karena jam server dan jam client berbeda), anggap baru saja
+    if (seconds < 0) return "Baru saja";
+
+    let interval = Math.floor(seconds / 31536000);
+    if (interval >= 1) return interval + " tahun lalu";
+    
+    interval = Math.floor(seconds / 2592000);
+    if (interval >= 1) return interval + " bulan lalu";
+    
+    interval = Math.floor(seconds / 86400);
+    if (interval >= 1) return interval + " hari lalu";
+    
+    interval = Math.floor(seconds / 3600);
+    if (interval >= 1) return interval + " jam lalu";
+    
+    interval = Math.floor(seconds / 60);
+    if (interval >= 1) return interval + " menit lalu";
+    
+    return "Baru saja";
+}
+
+// Running Text (Contoh Sederhana)
+// 1. Inisialisasi variabel global untuk menampung data
+let allNewsData = [];
+
+// 2. Fungsi Utama untuk Memuat Running Text
+
+// Panggil fungsi ini di dalam event DOMContentLoaded
+document.addEventListener('DOMContentLoaded', () => {
+    // Jalankan pengecekan tema (Dark Mode)
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark') {
+        document.body.classList.add('dark-mode');
+    }
+    
+    // Jalankan penarikan data
+    fetchRubrikData(); 
+
+    const track = document.getElementById('category-track');
+    
+    // Berikan efek goyang sedikit saat halaman pertama kali dibuka
+    if(track) {
+        track.classList.add('peek-animation');
+        setTimeout(() => {
+            track.classList.remove('peek-animation');
+        }, 1000);
+    }
+
+});
+
+let currentScrollPos = 0;
+
+// 1. Fungsi Buka/Tutup Overlay
+function openSearchOverlay() {
+    const overlay = document.getElementById("search-overlay");
+    overlay.style.display = "block";
+    document.body.style.overflow = "hidden"; // Kunci scroll layar utama
+    
+    setTimeout(() => {
+        document.getElementById("main-search-input").focus();
+    }, 300);
+}
+
+function closeSearchOverlay() {
+    document.getElementById("search-overlay").style.display = "none";
+    document.body.style.overflow = "auto"; // Lepas kunci scroll
+}
+
+// Menutup jika klik di luar area konten
+function closeSearchOverlayOutside(event) {
+    if (event.target.id === "search-overlay") {
+        closeSearchOverlay();
+    }
+}
+
+
+// 3. Fungsi Pencarian Cepat (Klik pada Trending)
+function quickSearch(keyword) {
+    document.getElementById("main-search-input").value = keyword;
+    executeSearch();
+}
+
+// 4. Pasang Event Listener Enter
+document.addEventListener("DOMContentLoaded", () => {
+    // Enter di Desktop
+    document.getElementById("search-input")?.addEventListener("keypress", (e) => {
+        if (e.key === "Enter") executeSearch();
+    });
+    
+    // Enter di Mobile Overlay
+    document.getElementById("main-search-input")?.addEventListener("keypress", (e) => {
+        if (e.key === "Enter") executeSearch();
+    });
+});
+
+
+
+function tampilkanBeritaDariPHP(data) {
+    const container = document.getElementById('rubrik-container');
+    let htmlContent = '';
+    let found = false;
+
+    // Pastikan variabel kategoriTujuan sudah didefinisikan di luar atau diambil dari URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const kategoriTujuan = urlParams.get('category');
+
+    data.forEach((item) => {
+        // 1. Ambil kategori dari database (berdasarkan screenshot kamu: 'ai & teknologi' atau 'saintek')
+        const kategoriDb = item.kategori ? item.kategori.trim() : '';
+
+        // 2. Cek apakah kategori sesuai
+        if (kategoriTujuan && kategoriDb.toLowerCase() === kategoriTujuan.toLowerCase()) {
+            found = true;
+            const judul = item.judul || 'Tanpa Judul';
+            const deskripsi = item.deskripsi || '';
+            const gambar = item.gambar || 'https://via.placeholder.com/400x300';
+            
+            // PERBAIKAN DI SINI: Gunakan 'item.waktu' (bukan row.waktu)
+            // Dan gunakan .replace agar format MySQL terbaca benar di browser
+            const waktuFormatISO = item.waktu ? item.waktu.replace(' ', 'T') : null;
+            const waktuTampil = waktuFormatISO ? timeAgo(waktuFormatISO) : 'Baru saja';
+
+            htmlContent += `
+            <div class="col-12 mb-4">
+                <div class="card news-card h-100 shadow-sm border-0" 
+                     onclick="pindahKeDetail('${encodeURIComponent(judul)}')" 
+                     style="cursor: pointer; overflow: hidden; border-radius: 15px;">
+                    <div class="row g-0">
+                        <div class="col-md-4 col-4">
+                            <div style="height: 100%; min-height: 150px;">
+                                <img src="${gambar}" alt="${judul}" 
+                                     style="width: 100%; height: 100%; object-fit: cover;">
+                            </div>
+                        </div>
+                        <div class="col-md-8 col-8">
+                            <div class="card-body d-flex flex-column h-100 justify-content-center">
+                                <h5 class="fw-bold mb-1">${judul}</h5>
+                                <p class="small text-muted d-md-block">${deskripsi.substring(0, 100)}...</p>
+                                <small class="text-muted mt-4"><i class="far fa-clock me-1"></i>${waktuTampil}</small>
+                                    <span class="text-primary fw-bold" style="font-size: 0.8rem;">Baca Selengkapnya →</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>`;
+        }
+    });
+
+    if (!found) {
+        htmlContent = `<div class="text-center p-5"><p>Belum ada berita di kategori "${kategoriTujuan}".</p></div>`;
+    }
+    
+    if(container) {
+        container.innerHTML = htmlContent;
+    }
+}
+// Fungsi Pencarian
+function cariBerita() {
+    // 1. Ambil kata kunci
+    const input = document.getElementById('search-input');
+    const keyword = input.value.trim().toLowerCase();
+
+    // 2. Referensi elemen UI
+    const container = document.getElementById('rubrik-container');
+    const displayCategory = document.getElementById('display-category');
+    const breadcrumb = document.getElementById('breadcrumb-category');
+
+    if (keyword === "") {
+        // Jika kosong, kembalikan ke rubrik awal (reload atau panggil fetch lagi)
+        location.reload(); 
+        return;
+    }
+
+    // 3. Update Judul & Breadcrumb
+    displayCategory.innerText = `Hasil Pencarian: "${input.value}"`;
+    breadcrumb.innerText = "Pencarian";
+
+    // 4. Filter Data (allNewsData diambil dari fetchRubrikData)
+    const filteredNews = allNewsData.filter(item => {
+        const judul = (item.judul || "").toLowerCase();
+        const deskripsi = (item.deskripsi || "").toLowerCase();
+        const tags = (item.tags || "").toLowerCase();
+        return judul.includes(keyword) || deskripsi.includes(keyword) || tags.includes(keyword);
+    });
+
+    // 5. Render Hasil
+    renderHasilKeRubrik(filteredNews);
+}
+
+// Fungsi render agar tampilan konsisten dengan gaya rubrik Anda
+function renderHasilKeRubrik(data) {
+    const container = document.getElementById('rubrik-container');
+    container.innerHTML = ''; // WAJIB: Bersihkan isi rubrik lama (loading spinner dll)
+
+    if (data.length > 0) {
+        let htmlContent = '';
+        data.forEach((item) => {
+            const judul = item.judul || 'Tanpa Judul';
+            const gambar = item.gambar || 'https://via.placeholder.com/400x300';
+            const waktuTampil = item.waktu ? timeAgo(item.waktu.replace(' ', 'T')) : 'Baru saja';
+            const deskripsi = item.deskripsi || '';
+
+            htmlContent += `
+            <div class="col-12 mb-4 animated fadeIn">
+                <div class="card news-card h-100 shadow-sm border-0" onclick="pindahKeDetail('${encodeURIComponent(judul)}')" style="cursor: pointer; border-radius: 15px; overflow: hidden;">
+                    <div class="row g-0">
+                        <div class="col-4 col-md-3">
+                            <img src="${gambar}" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <div class="col-8 col-md-9">
+                            <div class="card-body py-2">
+                                <h6 class="fw-bold mb-1">${judul}</h6>
+                                <p class="small text-muted d-md-block">${deskripsi.substring(0, 100)}...</p>
+                                <small class="text-muted"><i class="far fa-clock me-1"></i>${waktuTampil}</small>
+                                <div class="text-start">
+                                    <span class="text-primary fw-bold" style="font-size: 0.8rem;">Baca Selengkapnya →</span>
+                                    </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>`;
+        });
+        container.innerHTML = htmlContent;
+    } else {
+        container.innerHTML = `<div class="text-center p-5 w-100"><p>Berita tidak ditemukan.</p></div>`;
+    }
+}
+// Fungsi Mobile agar sinkron dengan Desktop
+function jalankanCariMobile() {
+    const inputMobile = document.getElementById("search-input-mobile");
+    const inputDesktop = document.getElementById("search-input");
+    
+    // Transfer nilai ke input desktop agar fungsi cariBerita bisa membacanya
+    inputDesktop.value = inputMobile.value;
+    
+    closeSearchOverlay(); 
+    cariBerita(); 
+}
+
+// Tambahan fungsi untuk item trending agar langsung mencari
+function isiPencarian(kata) {
+    const inputMobile = document.getElementById("search-input-mobile");
+    inputMobile.value = kata;
+    jalankanCariMobile();
+}
+
+// Fungsi tambahan untuk tombol kembali agar tidak perlu reload halaman penuh
+function batalCari() {
+    document.getElementById('search-input').value = "";
+    
+    // Tampilkan kembali konten utama
+    document.getElementById('main-layout-content').classList.remove('d-none');
+    
+    // Sembunyikan hasil pencarian dan menu nav pencarian
+    document.getElementById('search-results-container').classList.add('d-none');
+    document.getElementById('search-nav-menu').classList.add('d-none');
+    
+    // Scroll ke atas agar user melihat carousel lagi
+    window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function searchDesktop() {
+    const keyword = document.getElementById('search-input').value;
+    document.getElementById('main-search-input').value = keyword; // Sinkronkan ke input overlay
+    executeSearch();
+}
+
+async function fetchRubrikData() {
+    try {
+        const response = await fetch('get_news.php');
+        if (!response.ok) throw new Error('Gagal mengambil data');
+
+        const data = await response.json(); 
+        
+        // SIMPAN DATA KE VARIABEL GLOBAL AGAR BISA DICARI
+        allNewsData = data; 
+        
+        tampilkanBeritaDariPHP(data); 
+    } catch (error) {
+        console.error('Error:', error);
+        document.getElementById('rubrik-container').innerHTML = 
+            `<p class="text-center text-danger">Gagal memuat data dari database.</p>`;
+    }
+}
+
+// SATU FUNGSI UNTUK SEMUA (Desktop & Mobile)
+function executeSearch() {
+    const desktopInput = document.getElementById('search-desktop');
+    const mobileInput = document.getElementById('search-mobile');
+    
+    // Ambil nilai dari mana saja yang tidak kosong
+    const keyword = (desktopInput.value || mobileInput.value).trim();
+    
+    if (keyword === "") return;
+
+    // Logika pencarian Anda tetap sama
+    const displayCategory = document.getElementById('display-category');
+    const prefixText = document.getElementById('prefix-text');
+    
+    if (prefixText) prefixText.innerText = "Hasil Pencarian:";
+    displayCategory.innerText = `"${keyword}"`;
+
+    const filteredNews = allNewsData.filter(item => {
+        const judul = (item.judul || "").toLowerCase();
+        return judul.includes(keyword.toLowerCase());
+    });
+
+    renderHasilKeRubrik(filteredNews);
+    closeSearchOverlay(); // Tutup jika di mobile
+}
+// Sinkronkan fungsi cariBerita agar memanggil executeSearch (karena tombol HTML Anda memanggil cariBerita)
+function cariBerita() {
+    executeSearch();
+}
+
+function renderHasilPencarian(data) {
+    const container = document.getElementById('rubrik-container');
+    
+    // Kosongkan container terlebih dahulu (Menghapus isi rubrik sebelumnya)
+    container.innerHTML = ''; 
+
+    if (data.length > 0) {
+        let htmlContent = '';
+        data.forEach((item) => {
+            const judul = item.judul || 'Tanpa Judul';
+            const gambar = item.gambar || 'https://via.placeholder.com/400x300';
+            const deskripsi = (item.deskripsi || "").toLowerCase();
+            const waktuTampil = item.waktu ? timeAgo(item.waktu.replace(' ', 'T')) : 'Baru saja';
+
+            htmlContent += `
+            <div class="col-12 mb-4 animated fadeIn">
+                <div class="card news-card h-100 shadow-sm border-0" onclick="pindahKeDetail('${encodeURIComponent(judul)}')" style="cursor: pointer; border-radius: 15px; overflow: hidden;">
+                    <div class="row g-0">
+                        <div class="col-4">
+                            <img src="${gambar}" style="width: 100%; height: 120px; object-fit: cover;">
+                        </div>
+                        <div class="col-8">
+                            <div class="card-body py-2">
+                                <h6 class="fw-bold mb-1 text-dark">${judul}</h6>
+                                <p>${deskripsi}</p>
+                                <small class="text-muted"><i class="far fa-clock me-1"></i>${waktuTampil}</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>`;
+        });
+        container.innerHTML = htmlContent;
+    } else {
+        // Tampilan jika tidak ditemukan
+        container.innerHTML = `
+            <div class="text-center p-5 w-100">
+                <i class="fas fa-search-minus fs-1 text-muted mb-3"></i>
+                <p class="text-muted">Tidak ditemukan hasil untuk pencarian tersebut.</p>
+                <button class="btn btn-sm btn-outline-danger" onclick="location.reload()">Lihat Semua Berita</button>
+            </div>`;
+    }
+}
+function pindahKeDetail(judulTerencode) {
+    // Karena sudah di-encode di tombol, tinggal masukkan ke URL
+    window.location.href = `detail.html?judul=${judulTerencode}`;
+}
+    </script>
+    
+</body>
+</html>
