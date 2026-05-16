@@ -1,0 +1,2 @@
+# HadapiPediaTerkini
+Platform Berita
